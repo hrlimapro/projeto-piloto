@@ -1,4 +1,5 @@
 import time
+from persistencia import salvar_ciclo_concluido
 
 class PomodoroTimer:
     def __init__(self):
@@ -32,6 +33,9 @@ class PomodoroTimer:
         """Lógica que decide qual é a próxima fase quando o tempo zera"""
         if self.estado_atual == "Foco":
             self.ciclos_completos += 1
+
+            # SALVA O CICLO NO JSON!
+            salvar_ciclo_concluido("Foco")
             
             # A cada 4 focos, pausa longa. Se não, pausa curta.
             if self.ciclos_completos % 4 == 0:
