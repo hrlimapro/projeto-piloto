@@ -28,6 +28,11 @@ projeto-piloto/
 ├── data/                    # Armazenamento de dados locais
 │   └── log.json             # Histórico de ciclos pomodoro finalizados
 │
+├── ui/                      # Camada visual (Flet), separada da lógica
+│   ├── tema.py              # Paleta pastel e medidas do app
+│   ├── componentes.py       # Ícone do tomate, cartão, botões e etiquetas
+│   └── telas.py             # Tela inicial (contagem) e tela final do timer
+│
 ├── tests/                   # Testes unitários da lógica
 │   └── test_placeholder.py # Teste base inicial
 │
