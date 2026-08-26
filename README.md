@@ -29,9 +29,12 @@ projeto-piloto/
 │   └── log.json             # Histórico de ciclos pomodoro finalizados
 │
 ├── ui/                      # Camada visual (Flet), separada da lógica
-│   ├── tema.py              # Paleta pastel e medidas do app
+│   ├── tema.py              # Paleta pastel e o estilo de cada fase do ciclo
 │   ├── componentes.py       # Ícone do tomate, cartão, botões e etiquetas
-│   └── telas.py             # Tela inicial (contagem) e tela final do timer
+│   └── telas.py             # Telas de ciclo, de fim de ciclo e histórico
+│
+├── pomodoro.py              # PomodoroTimer: tempo, estados e ciclos
+├── persistencia.py          # Leitura e gravação de data/log.json
 │
 ├── tests/                   # Testes unitários da lógica
 │   └── test_placeholder.py # Teste base inicial
@@ -41,7 +44,7 @@ projeto-piloto/
 │
 ├── .gitignore               # Arquivos ignorados pelo Git (venv, bytecode, temporários)
 ├── CONTRIBUTING.md          # Guia prático de Git e fluxo de PRs da dupla
-├── main.py                  # Ponto de entrada da aplicação Flet
+├── main.py                  # Ponto de entrada: liga timer, telas e persistência
 ├── README.md                # Documentação oficial do projeto
 ├── requirements.txt         # Lista de dependências Python
 └── TEST_PLAN.md             # Matriz de testes dia a dia e cenários de estresse
