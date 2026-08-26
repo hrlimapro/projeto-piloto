@@ -2,7 +2,10 @@ import json
 import os
 from datetime import datetime
 
-CAMINHO_ARQUIVO = "data/log.json"
+# Caminho absoluto (ao lado deste arquivo) para o log funcionar mesmo
+# quando o app e iniciado de outra pasta.
+PASTA_DADOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+CAMINHO_ARQUIVO = os.path.join(PASTA_DADOS, "log.json")
 
 def ler_historico():
     """Lê o arquivo JSON e retorna a lista de ciclos. Se não existir, retorna lista vazia."""
@@ -17,8 +20,8 @@ def ler_historico():
 
 def salvar_ciclo_concluido(tipo_ciclo="Foco"):
     """Adiciona um novo ciclo concluído ao arquivo JSON."""
-    if not os.path.exists("data"):
-        os.makedirs("data")
+    if not os.path.exists(PASTA_DADOS):
+        os.makedirs(PASTA_DADOS)
         
     historico = ler_historico()
     
